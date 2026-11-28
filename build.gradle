@@ -15,12 +15,9 @@ repositories {
 }
 
 loom {
-	splitEnvironmentSourceSets()
-
 	mods {
 		"fastminecarts" {
 			sourceSet sourceSets.main
-			sourceSet sourceSets.client
 		}
 	}
 }

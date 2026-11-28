@@ -34,6 +34,9 @@ public abstract class MinecartMovementMixin {
     @Inject(method = "getMaxSpeed", at = @At("HEAD"), cancellable = true)
     private void fastminecarts$overrideMaxSpeed(ServerLevel level, CallbackInfoReturnable<Double> cir) {
         AbstractMinecart self = (AbstractMinecart) (Object) this;
+        if (self.isInWater()) {
+            return; // В воде ваниль ограничивает 0.2 — рельсовый буст не должен его подменять.
+        }
         ModConfig config = FastMinecarts.getConfig();
         if (config != null && MinecartEligibility.isEligible(self, config)) {
             cir.setReturnValue(config.getMaxSpeedBlocksPerTick());
@@ -202,6 +205,10 @@ public abstract class MinecartMovementMixin {
         }
 
         BlockPos posSame = currentPos.offset(dx, 0, dz);
+        // Не догружаем чанк впереди из тика вагонетки: позиция самой вагонетки всегда загружена.
+        if (!level.isLoaded(posSame)) {
+            return level.getBlockState(currentPos);
+        }
         BlockState stateSame = level.getBlockState(posSame);
         if (stateSame.getBlock() instanceof BaseRailBlock) {
             return stateSame;

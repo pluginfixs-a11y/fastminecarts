@@ -35,7 +35,7 @@ top speed and knocks living entities off the rails. Vanilla clients connect with
 | `onlyVanillaMinecart` | `true` | skip modded minecart types |
 | `maintainHighSpeedOnSparsePoweredRails` | `true` | keep top speed between powered rails |
 | `runoverKnockbackEnabled` | `true` | throw living entities off the rails |
-| `runoverKnockbackStrength` | `2.5` | horizontal knockback |
+| `runoverKnockbackStrength` | `2.5` | horizontal knockback; impulse = value × 1.5, min 1.5 |
 | `runoverKnockbackVertical` | `0.4` | vertical knockback |
 
 Knockback has floors built in: horizontal never drops below `1.5` and vertical below `0.6`, so small

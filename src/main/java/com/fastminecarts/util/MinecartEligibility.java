@@ -21,7 +21,7 @@ public final class MinecartEligibility {
      * - the mod is enabled
      * - it is a plain vanilla rideable minecart (EntityTypes.MINECART), not a subtype
      * - it is ticking in a ServerLevel
-     * - its first passenger is a player (when {@code requirePlayerPassenger})
+     * - any passenger is a player (when {@code requirePlayerPassenger})
      */
     public static boolean isEligible(AbstractMinecart minecart, ModConfig config) {
         if (!config.enabled) return false;
@@ -30,8 +30,12 @@ public final class MinecartEligibility {
 
         if (config.requirePlayerPassenger) {
             List<Entity> passengers = minecart.getPassengers();
-            if (passengers.isEmpty()) return false;
-            return passengers.get(0) instanceof net.minecraft.world.entity.player.Player;
+            for (Entity passenger : passengers) {
+                if (passenger instanceof net.minecraft.world.entity.player.Player) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         return true;
