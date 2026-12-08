@@ -1,6 +1,6 @@
 # Fast Minecarts
 
-Server-side Fabric mod for Minecraft **26.2**. A minecart with a player inside accelerates to a configurable
+Server-side Fabric mod for Minecraft **26.3**. A minecart with a player inside accelerates to a configurable
 top speed and knocks living entities off the rails. Vanilla clients connect without installing anything.
 
 ## Features
@@ -21,7 +21,7 @@ top speed and knocks living entities off the rails. Vanilla clients connect with
 1. Fabric Loader ≥ 0.20.1 and Fabric API on the **server**. `fabric.mod.json` declares
    `"environment": "server"`, and the loader only loads such a mod in a dedicated server (`ModEnvironment.SERVER`),
    so single-player and a LAN world opened from the client do not load it at all.
-2. Put `fastminecarts-1.2.1.jar` into `mods/`.
+2. Put `fastminecarts-1.2.2.jar` into `mods/`.
 3. Config is generated at `config/fastminecarts.json` on first start.
 
 ## Config (main knobs)
@@ -47,7 +47,7 @@ values thin the push out instead of turning it off — use `runoverKnockbackEnab
 ./gradlew build
 ```
 
-26.2 ships unobfuscated, so Loom needs no mappings: the project uses `net.fabricmc.fabric-loom`,
+26.x ships unobfuscated, so Loom needs no mappings: the project uses `net.fabricmc.fabric-loom`,
 `implementation` instead of `modImplementation`, and `release = 25` (JDK 25).
 
 ## License

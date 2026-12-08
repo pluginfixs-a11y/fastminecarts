@@ -191,7 +191,9 @@ public abstract class MinecartMovementMixin {
             if (target instanceof ServerPlayer serverPlayer) {
                 serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
             } else if (target instanceof LivingEntity living) {
-                living.hurtMarked = true; // Заставляет сервер обновить движение моба
+                // 26.3: публичное поле Entity#hurtMarked убрано, его место заняло Entity#syncVelocity
+                // (ServerEntity читает его, сбрасывает и шлёт ClientboundSetEntityMotionPacket).
+                living.syncVelocity = true; // Заставляет сервер обновить движение моба
             }
         }
     }
